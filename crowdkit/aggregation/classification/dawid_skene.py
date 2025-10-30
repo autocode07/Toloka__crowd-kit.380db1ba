@@ -207,7 +207,7 @@ class DawidSkene(BaseClassificationAggregator):
 
         return self
 
-    def fit_predict_proba(self, data: pd.DataFrame) -> pd.DataFrame:
+    def fit_predict_proba(self, data: pd.DataFrame) ->pd.DataFrame:
         """Fits the model to the training data and returns probability distributions of labels for each task.
         Args:
             data (DataFrame): The training dataset of workers' labeling results
@@ -217,7 +217,6 @@ class DawidSkene(BaseClassificationAggregator):
                 The `pandas.DataFrame` data is indexed by `task` so that `result.loc[task, label]` is the probability that the `task` true label is equal to `label`.
                 Each probability is in the range from 0 to 1, all task probabilities must sum up to 1.
         """
-
         self.fit(data)
         assert self.probas_ is not None, "no probas_"
         return self.probas_
